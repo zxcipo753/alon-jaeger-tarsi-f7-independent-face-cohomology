@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint when using these results or the accompanying verification script."
+message: "Please cite the preprint when using these results or the accompanying formalization and verification script."
 title: "Independent-face cohomology and the Alon–Jaeger–Tarsi conjecture over F₇"
 authors:
   - given-names: Peiwei
@@ -13,8 +13,9 @@ contact:
   - given-names: Qian
     family-names: Peng
     email: qianpeng@student.unimelb.edu.au
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-19"
+doi: "10.5281/zenodo.25404076"
 repository-code: "https://github.com/zxcipo753/alon-jaeger-tarsi-f7-independent-face-cohomology"
 keywords:
   - Alon–Jaeger–Tarsi conjecture
@@ -22,6 +23,7 @@ keywords:
   - affine avoidance
   - truncated symmetric algebras
   - independent-face cohomology
+  - Lean 4 formalization
 preferred-citation:
   type: unpublished
   title: "Independent-face cohomology and the Alon–Jaeger–Tarsi conjecture over F₇"
@@ -34,4 +36,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.25404076"
   url: "https://github.com/zxcipo753/alon-jaeger-tarsi-f7-independent-face-cohomology"

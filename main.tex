@@ -660,7 +660,11 @@ three-dimensional examples, respectively five and seven roots require
 $q>0$ in \eqref{eq:diagonal}. These are tests of the lemma, not
 $2$-sparse counterexamples. The proofs do not depend on computation.
 
-\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+\paragraph{Lean 4 formalization.}
+The accompanying Lean~4 development (\texttt{AJTF7Lean}, 11~modules, 15,656~lines on Lean~4.35.0 and Mathlib) unconditionally formalizes Theorems~1 and~2, Corollary~1 (including the affine and classical Alon--Jaeger--Tarsi statements over $\F_7$ in all dimensions), Lemma~A, Lemma~B (including the exact label-generation equality $U = \spn{E \cap U}$), and an equivalent scaled form of Lemma~C, with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero external mathematical hypotheses. Standalone specification-gate and axiom-audit modules verify 9~definitional unfolding gates and 10~explicit raw-Mathlib type gates covering all headline theorems and lemmas, confirming across all 37~audited declarations that only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} are used. The frozen source tree passes a cold strict build with \texttt{lake --wfail build}, standard and paranoid-allocator Lean kernel replays (\texttt{leanchecker} and \texttt{leanchecker-paranoid}), and a separate replay by the independent Rust typechecker \texttt{nanoda\_bin} over all 26,088 exported declarations generated from 573~project roots with zero errors and strictly those three axioms.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 \begin{thebibliography}{9}
 \bibitem{Jaeger}
 F.~Jaeger, problem on nowhere-zero vectors (1981); see also~\cite{AT}.

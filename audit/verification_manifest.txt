@@ -1,0 +1,34 @@
+# AJTF7Lean Verification Manifest
+# Generated UTC: 2026-12-19T12:40:51Z
+# Lean version: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+# Host arch: Linux 17790127d606 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+## Binary SHA-256 Digests
+bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38  leanprover--lean4---v4.35.0/bin/lean
+f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074  leanprover--lean4---v4.35.0/bin/leanexport
+12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6  leanprover--lean4---v4.35.0/bin/leanchecker
+ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274  leanprover--lean4---v4.35.0/bin/leanchecker-paranoid
+cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5  leanprover--lean4---v4.35.0/bin/nanoda_bin
+
+## Source, Config, Root List & Export SHA-256 Digests
+29dfbce6f69e40400629dbf9b73250e8123029b29bf60b5d732aed2a7a549632  AJTF7Lean.lean
+be8da3b1ec75892eca7214f3fa424b3b7b223f1ca095428cd1e287d89f6fd395  AJTF7Lean/Audit.lean
+03f35c382f54f515d610cb13fcc69078d8693b1ebf864a8b793cdd7ef2ec9a75  AJTF7Lean/Cochain.lean
+2e4daa901acb3ae442af92235d3b2733a9b9d521e50f7b1165c4d62552f3297e  AJTF7Lean/Contraction.lean
+921e89613cd8eb3cca53bb605b5133ca9873c49d21f3142d3138b474c2d9b83b  AJTF7Lean/FaceComplex.lean
+f29b6feb337707ff8eaabd5b08a88754bb4ae9c49a25f9f02b89a0850f63c97b  AJTF7Lean/KoszulDiagonal.lean
+6ed51e50e6ba9e6ba909c2709087e113939d2a4bc689e1d0dcffb1d700442f20  AJTF7Lean/PivotAndRoot.lean
+9a93e4ec5c3543d9a12ca937488c151e808bf61fd698ec4d1f4bf63f31008ccf  AJTF7Lean/PotentialAndMain.lean
+a1579e59d7a73f11cc56338c55bbd6b17bdb8f2b0ed5d0bc1a812f51d638c86a  AJTF7Lean/RootExtract.lean
+5681c6e41f52ce28f2e036d8ec2617da1bc8a5a0b8b1840937523ae765594b50  AJTF7Lean/SpecGate.lean
+0f7b20c54888d8f5ab12e15d61eb5e0aef1c1588ba0249a066686d5d4f18e7e2  AJTF7Lean/TruncSym.lean
+6594114e1d0237db05a101fef411c1e5c52874459290bb64f5fcb7e704f26073  lakefile.toml
+a942af7c1780e5fcacbbd2a15cfab78b6e194fe528b53d852fd5459b1c30ccd6  lake-manifest.json
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+8b04d37d44ddd87795ff42940afdcef07f4efc49806aeb833c932f2979310746  nanoda_config.json
+aa5c9d7b3e7a3b0882b0e980374a6fe9594dd0bc8ff5f23b4330c7fd3bc8c1e5  all_project_decls.txt
+4851450c137a2199ea6cfa1c24221984d71d5a7233b5fb0ec68abafc60e49815  ajtf7.export
+bc9dc161615eed4d37555c267d20b25297c974ba445d533d442849124c71fca5  ajtf7_export.ndjson.gz
+
+## Forbidden-Token Whole-Word Scan Across All Project .lean Files
+ZERO_HITS

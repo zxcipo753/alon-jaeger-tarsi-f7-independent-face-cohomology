@@ -1,0 +1,41 @@
+module
+
+public import AJTF7Lean
+
+#print axioms AJTF7.theorem_1_truncated_nonvanishing
+#print axioms AJTF7.alon_jaeger_tarsi_affine_prime_ge_7
+#print axioms AJTF7.alon_jaeger_tarsi_affine_F7
+#print axioms AJTF7.alon_jaeger_tarsi_F7
+#print axioms AJTF7.theorem_2_F5_density
+#print axioms AJTF7.theorem_2_F5_projection
+#print axioms AJTF7.theorem_2_F5_criteria
+#print axioms AJTF7.weighted_root_lemma
+#print axioms AJTF7.potScaled_increment
+#print axioms AJTF7.cohom_contraction_accounting
+#print axioms AJTF7.pivot_simple
+#print axioms AJTF7.pivot_parallel
+#print axioms AJTF7.hasNonzeroCohom_contract_of_subContains
+#print axioms AJTF7.exists_diagonal_cohom
+#print axioms AJTF7.extract_root_coefficient
+#print axioms AJTF7.exists_affine_avoidance_of_prodForms_ne_zero
+#print axioms AJTF7.prodForms_ne_zero_of_inside_and_quotient
+#print axioms AJTF7.SpecGate.def_gate_frobIdeal
+#print axioms AJTF7.SpecGate.def_gate_prodForms
+#print axioms AJTF7.SpecGate.def_gate_fCount
+#print axioms AJTF7.SpecGate.def_gate_dirMult
+#print axioms AJTF7.SpecGate.def_gate_dirs
+#print axioms AJTF7.SpecGate.def_gate_sIn
+#print axioms AJTF7.SpecGate.def_gate_FCount
+#print axioms AJTF7.SpecGate.def_gate_fullProj
+#print axioms AJTF7.SpecGate.def_gate_ω2
+#print axioms AJTF7.SpecGate.spec_gate_alon_jaeger_tarsi_affine_prime_ge_7
+#print axioms AJTF7.SpecGate.spec_gate_alon_jaeger_tarsi_affine_F7
+#print axioms AJTF7.SpecGate.spec_gate_alon_jaeger_tarsi_F7
+#print axioms AJTF7.SpecGate.spec_gate_theorem_1_truncated_nonvanishing
+#print axioms AJTF7.SpecGate.spec_gate_theorem_2_F5_density
+#print axioms AJTF7.SpecGate.spec_gate_theorem_2_F5_projection
+#print axioms AJTF7.SpecGate.spec_gate_theorem_2_F5_criteria
+#print axioms AJTF7.SpecGate.spec_gate_weighted_root_lemma
+#print axioms AJTF7.SpecGate.spec_gate_lemma_A_lowest_inside_degree
+#print axioms AJTF7.SpecGate.spec_gate_lemma_C_potential_increment
+#print axioms AJTF7.SpecGate.spec_gate_primes_5_and_7

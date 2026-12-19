@@ -1,0 +1,12 @@
+{
+  "export_file_path": "ajtf7.export",
+  "use_stdin": false,
+  "num_threads": 4,
+  "stack_size_bytes": 134217728,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_to_stdout": true,
+  "print_success_message": true
+}
