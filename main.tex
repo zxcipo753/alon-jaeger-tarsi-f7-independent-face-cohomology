@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=156mm,height=235mm,centering]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Independent-face cohomology and the Alon–Jaeger–Tarsi conjecture over F₇},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Nonvanishing in truncated symmetric algebras and affine avoidance over prime fields}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thelemma}{\Alph{lemma}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\inE}{s_{\mathrm{in},E}}
+\newcommand{\inG}{s_{\mathrm{in},G}}
+\newcommand{\spn}[1]{\langle #1\rangle}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\GL}{GL}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\title{Independent-face cohomology and the\\
+Alon--Jaeger--Tarsi conjecture over $\F_7$}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p\ge 7$ be prime. We prove that a product of nonzero linear forms
+survives in the Frobenius-truncated symmetric algebra if every subspace
+of dimension $r$ contains at most $2r$ of the forms, counted with
+multiplicity. Applied to two bases, this proves the Alon--Jaeger--Tarsi
+conjecture over $\F_7$ in all dimensions, even with arbitrary affine
+offsets. The proof associates to a minimal vanishing product a restriction
+complex indexed by independent sets. Its cohomology detects a quotient in
+which enough directions disappear or coalesce to increase a subspace
+potential. Over $\F_5$ the same argument gives two sufficient conditions,
+one in terms of density and one in terms of projections.
+\end{abstract}
+
+\section{Introduction}
+
+A vector is \emph{nowhere zero} if none of its coordinates is zero.
+The Alon--Jaeger--Tarsi conjecture asks whether every invertible linear
+map over a finite field of order at least four takes some nowhere-zero
+vector to a nowhere-zero vector. We prove a product theorem over every
+prime field of order at least seven. The matrix assertion follows with
+independently prescribed forbidden values on all input and output
+coordinates.
+
+Let $V$ be a finite-dimensional vector space over $\F_p$, with $p$ prime.
+We regard its elements as linear forms on $V^*$. For a finite multiset
+$E$ of nonzero elements of $V$, write
+\[
+ m=|E|,\qquad f_E(W)=|\{\ell\in E:\ell\in W\}|,\qquad
+ P_E=\prod_{\ell\in E}\ell .
+\]
+We count labels, so repeated forms contribute separately. Call $E$
+\emph{$2$-sparse} if $f_E(W)\le 2\dim W$ for every subspace $W\le V$.
+We use the graded algebra
+\[
+ T(V)=\Sym(V)/(v^p:v\in V).
+\]
+For any basis $X_1,\ldots,X_n$ the defining ideal is
+$(X_1^p,\ldots,X_n^p)$, since $(u+v)^p=u^p+v^p$ and $c^p=c$ for
+$c\in\F_p$. Thus truncation at exponent $p$ in each variable is
+basis-independent. We write $P_E$ also for the image of the product in
+$T(V)$ and take the empty product to be $1$.
+
+\begin{theorem}\label{thm:main}
+Let $p\ge 7$ be prime. For every finite-dimensional $\F_p$-space $V$ and
+every $2$-sparse multiset $E$ of nonzero forms in $V$, one has
+$P_E\ne 0$ in $T(V)$.
+\end{theorem}
+
+\begin{corollary}[Affine Alon--Jaeger--Tarsi conjecture]\label{cor:matrix}
+For every prime $p\ge 7$, every $n\ge 1$, every $M\in\GL_n(\F_p)$ and
+every $a,b\in\F_p^n$, there exists $x\in\F_p^n$ such that both $x+a$
+and $Mx+b$ are nowhere zero.
+\end{corollary}
+
+\begin{proof}
+In fact, over any prime field, $P_E\ne0$ in $T(V)$ suffices to avoid
+one arbitrary value for each label. For constants $c_\ell\in\F_p$,
+reduce $\prod_{\ell\in E}(\ell+c_\ell)$ modulo $X_j^p-X_j$ in each
+variable. Every reduction strictly lowers the total degree of the
+monomial being reduced. The degree-$m$ part of the remainder therefore
+consists exactly of the terms of $P_E$ surviving in $T(V)$. The
+remainder is nonzero and has individual degrees less than $p$. By
+successive univariate interpolation it cannot vanish on all of $V^*$.
+The reductions preserve values there.
+
+Take $V=(\F_p^n)^*$ and concatenate the coordinate forms and the rows
+of $M$. Each basis contributes at most $\dim W$ labels to $W$. Apply
+Theorem~\ref{thm:main} and use the entries of $a$ and $b$ as the
+constants in the two parts of the list.
+\end{proof}
+
+\paragraph{Earlier work.}
+The problem goes back to Jaeger in 1981~\cite{Jaeger}.
+Alon and Tarsi~\cite{AT} proved the assertion in 1989 for every
+non-prime prime power $q=p^k$, $k\ge2$. The nonhomogeneous viewpoint
+appears in the work of Jaeger, Linial, Payan and Tarsi~\cite{JLPT} on
+group connectivity in 1992 and in DeVos's work on matrix choosability
+in 2000~\cite{DeVos}. In 2025 Nagy and Pach~\cite{NP} proved the
+conjecture for $q>61$ with the exception of $79$.
+
+In December 2026, Peng and Wu~\cite{PW} reported the prime-field result
+for $p\ge37$, and Wu and Peng~\cite{WP} gave affine bounds in bounded
+dimension. On December 16--17, Oli Research~\cite{Oli} reported affine
+avoidance through $n=54$ over $\F_7$ and through $n=12$ over $\F_5$.
+On December 17, Abdul-Hadi~\cite{AH} reported the conjecture for all
+finite fields of order at least four except $\F_5$ and $\F_7$, in
+particular for primes $p\ge11$.
+
+The new field in the unrestricted matrix assertion is $\F_7$.
+Corollary~\ref{cor:matrix} removes the dimension restriction there even
+with affine offsets. Together with the non-prime prime powers covered
+by Alon and Tarsi, this leaves $\F_5$ as the sole open field for the
+classical conjecture. Our proof does not use the preceding bounds.
+
+\paragraph{Idea of the proof.}
+Removing one direction from a minimal vanishing product gives a nonzero
+coefficient divisible separately by several powers of linear forms.
+Section~\ref{sec:root} formulates the resulting constraint on projections.
+In Section~\ref{sec:cohomology} we prove it by resolving the separate
+divisibility conditions on independent sets only. The constraint counts
+the \emph{largest} original multiplicity in each projected direction,
+whereas the projected product uses the \emph{sum} of the multiplicities.
+The potential in Section~\ref{sec:potential} relates these two counts.
+Section~\ref{sec:five} treats the two criteria over $\F_5$.
+
+\section{Products and projections}\label{sec:root}
+
+For $W\le V$, write $E_{\mathrm{in}}$ for the labels in $W$ and
+$G$ for the images in $V/W$ of all remaining labels. We call $G$ the
+\emph{full projected list}: no multiplicities are discarded.
+
+\begin{lemma}[Lowest inside degree]\label{lem:split}
+If $P_{E_{\mathrm{in}}}\ne0$ in $T(W)$ and $P_G\ne0$ in $T(V/W)$,
+then $P_E\ne0$ in $T(V)$.
+\end{lemma}
+
+\begin{proof}
+A splitting gives $T(V)\simeq T(W)\otimes T(V/W)$ by using adapted
+coordinates. In particular $T(W)\to T(V)$ is injective. Each inside
+label contributes one to the first degree. Taking the quotient component
+of every outside label gives the entire component of first degree
+$f_E(W)$, namely $P_{E_{\mathrm{in}}}\otimes P_G$. This tensor is
+nonzero, and terms of larger first degree cannot cancel it.
+\end{proof}
+
+\subsection{Two counts for a projection}
+
+A \emph{direction} is a one-dimensional subspace. Choose a representative
+for each direction $D$ occurring in $E$ and let $b_D$ be its multiplicity.
+Up to a nonzero scalar, its contribution to the product is the
+$b_D$-th power of the representative. Call a list \emph{simple} if its
+directions are distinct. For $U\le V$, write $\pi_U:V\to V/U$ for the
+quotient map and put
+\begin{align*}
+ \inE(U)&=\#\{D:D\subseteq U\},\\
+ B_E(U)&=\sum_{D'}\max_{\pi_U(D)=D'} b_D, & F_E(U)&=m-B_E(U).
+\end{align*}
+Here $D$ runs over occurring directions and $D'$ over their distinct
+nonzero images. Thus $F_E(U)$ counts all inside labels and, in each
+outside class, all labels except those of a heaviest original direction.
+For fixed $U$, both $\inE(U)$ and $F_E(U)$ are nondecreasing under
+addition of labels: one new label increases $B_E(U)$ by at most one.
+
+\begin{lemma}[Weighted root lemma]\label{lem:root}
+Suppose $P_E=0$ in $T(V)$, every proper subproduct is nonzero, and
+$b_D<p$ for every direction. For any representative $v$ of a direction
+in $E$ there exist a subspace $U$ spanned by labels of $E$ and containing
+$v$, and integers $q,h\ge0$, such that, with $a=\dim U$,
+\begin{equation}\label{eq:root}
+ \begin{gathered}
+ h\le q,\qquad a\le 1+2q+h,\\
+ \inE(U)\ge a+h,\qquad F_E(U)\ge p+pq+h.
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\subsection{Removing the root direction}\label{subsec:root}
+
+We begin the proof of Lemma~\ref{lem:root}. Let $b$ be the weight of
+the chosen direction, $L=V/\spn{v}$ and $R$ the product after removing
+all $b$ copies. In coordinates starting with $v$, minimality gives
+$v^bR=0$ but $v^{b-1}R\ne0$. Thus the first nonzero coefficient of $R$
+occurs at exponent $p-b$:
+\begin{equation}\label{eq:coefficient}
+ R=v^{p-b}Q+\sum_{j=p-b+1}^{p-1} v^j Q_j,\qquad
+ 0\ne Q\in T(L)_{m-p}.
+\end{equation}
+Here we have used a complement to lift coefficients. Changing a lift by
+a multiple of $v$ changes a term only in higher $v$-degrees, so the
+leading coefficient in $T(L)$ is independent of the complement.
+
+For each other representative $u$, choose a complement containing $u$.
+If $u$ has weight $b_u$, extracting the coefficient in this complement
+shows that $Q\in(\bar u^{\,b_u})$ in $T(L)$. We have \emph{separate}
+divisibility; divisibility by the product is not asserted. Among the
+representatives with the same projected direction retain one of maximum
+weight. Its condition implies all the others in that class. Write $A$
+for the resulting weighted list in $L$.
+
+\section{Independent-face cohomology}\label{sec:cohomology}
+
+\subsection{The restriction complex}
+
+For the construction allow any ordered list $A$ of nonzero vectors
+$u_i\in L$ with weights $1\le b_i<p$. Different labels may now be
+parallel, and $A$ need not span $L$. A face is a set $S$ of labels whose
+vectors are independent. Write
+\[
+ W_S=\spn{u_i:i\in S},\qquad
+ R_S=\Sym(L)/(u_i^{b_i}:i\in S).
+\]
+Define a cochain complex by
+\begin{equation}\label{eq:complex}
+ C^j_{d,k}(A;L)=
+ \bigoplus_{\substack{S\text{ a face}\\ |S|=j}}
+ (R_S)_d\otimes\bigwedge^k(L/W_S).
+\end{equation}
+The empty face is in degree zero. Negative indices give zero terms.
+We write $S+i=S\cup\{i\}$. The differential $\delta$ adds one label
+$i\notin S$ when $S+i$ is a face, using the natural quotient maps on
+both factors with sign $(-1)^{|\{j\in S:j<i\}|}$. For each final face
+both orders of adding two labels occur, with opposite signs. Thus
+$\delta^2=0$. Reordering labels gives an isomorphic complex by the
+induced changes of orientation on the faces.
+
+Let $\overline C_D(A;L)$ use instead the coefficients
+\[
+ \bigl(T(L)/(u_i^{b_i}:i\in S)\bigr)_D
+\]
+with the same face signs. For $A$ from Section~\ref{subsec:root} and
+$D=m-p$, the element $Q$ of \eqref{eq:coefficient} lies in the kernel
+of all restrictions from the empty face. There are no boundaries in
+degree zero, so $H^0(\overline C_D(A;L))\ne0$.
+
+\subsection{A resolution and its diagonal}\label{subsec:diagonal}
+
+Set $D=m-p\ge0$ and $X_k=C_{D-pk,k}(A;L)$. The map
+\[
+ L/W_S\longrightarrow (R_S)_p,\qquad \bar w\longmapsto w^p
+\]
+is well defined: for $z\in W_S$, the power $z^p$ is a linear combination
+of the $u_i^p$ with $i\in S$, all zero in $R_S$. Additivity follows from
+Frobenius, and $(cw)^p=c^p w^p=cw^p$ for $c\in\F_p$. In particular the
+map is linear over the prime field. It defines the Koszul differential
+$\partial:X_k\to X_{k-1}$ by
+\[
+ r\otimes(\bar w_1\wedge\cdots\wedge\bar w_k)
+ \longmapsto \sum_{t=1}^k(-1)^{t-1}r w_t^p\otimes
+ \bar w_1\wedge\cdots\wedge\widehat{\bar w_t}\wedge\cdots\wedge\bar w_k .
+\]
+It commutes with all restrictions. Thus $\partial$ is a map of cochain
+complexes; equivalently the double complex has total degree $j-k$ and
+total differential $\delta+(-1)^j\partial$ on $X_k^j$.
+
+Write $N=\min\{\dim L,\lfloor D/p\rfloor\}$. We claim that the
+augmentation gives an exact sequence of complexes
+\begin{equation}\label{eq:resolution}
+ 0\longrightarrow X_N\longrightarrow\cdots\longrightarrow X_1
+ \longrightarrow X_0\longrightarrow\overline C_D(A;L)\longrightarrow0,
+\end{equation}
+where only the terms with $0\le k\le N$ are included. Indeed, on a
+face $S$ extend its vectors to a basis of $L$. The variables from $S$
+are truncated at $b_i$, and the complementary variables are free. Fix
+the exponents of the former and, for each free variable, fix its
+exponent plus $p$ times its indicator in the wedge. If any such total
+is at least $p$, the corresponding factor of the tensor complex is a
+two-term identity map, hence contractible. Otherwise only the unwedged
+monomial occurs, and it survives in the augmentation. This proves
+exactness face by face. Independence is essential for these coordinates.
+
+For clarity, put $Z_0=\overline C_D(A;L)$ and, successively, let
+$Z_{k+1}$ be the kernel of $X_k\to Z_k$. By \eqref{eq:resolution} we
+have $Z_{N+1}=0$ and short exact sequences
+\[
+ 0\longrightarrow Z_{k+1}\longrightarrow X_k\longrightarrow Z_k
+ \longrightarrow0\qquad(0\le k\le N).
+\]
+The relevant part of each long exact sequence is
+\[
+ H^k(X_k)\longrightarrow H^k(Z_k)\longrightarrow H^{k+1}(Z_{k+1}).
+\]
+Starting at $H^0(Z_0)\ne0$, either the group on the left is nonzero or
+the group on the right is nonzero and we continue. We obtain some
+$0\le q\le N$ with
+\begin{equation}\label{eq:diagonal}
+ H^q\bigl(C_{m-p-pq,q}(A;L)\bigr)\ne0.
+\end{equation}
+We will also use the following consequence of exactness. If a complex
+with a finite filtration by subcomplexes has nonzero $H^\ell$, then
+some graded piece has nonzero $H^\ell$: at each step the subcomplex
+or the quotient must have nonzero cohomology in that same degree.
+
+\subsection{Contraction of a fixed face}\label{subsec:contract}
+
+Fix an independent $I$ and consider the subcomplex of
+$C_{d,k}(A;L)$ on faces containing $I$. Its faces have the form
+$I\cup S$, where $S$ is independent in the projected list $A/I$ in
+$L/W_I$. Here and throughout a contraction, remove zero images and
+retain all other labels with their existing weights. The cochain
+degree is $|I|+|S|$; ordering $I$ first gives the usual shift sign
+$(-1)^{|I|}$ on the differential.
+
+Filter each $R_{I\cup S}$ by decreasing powers of the ideal generated
+by $W_I$. This filtration is finite in degree $d$ and preserved by all
+restrictions. With $\bar u_i$ denoting the image in $L/W_I$, we have
+\begin{equation}\label{eq:graded}
+ \operatorname{gr}^{t}(R_{I\cup S})_d\simeq
+ \left(\frac{\Sym(W_I)}{(u_i^{b_i}:i\in I)}\right)_{\!t}
+ \otimes
+ \left(\frac{\Sym(L/W_I)}{(\bar u_i^{\,b_i}:i\in S)}\right)_{\!d-t}.
+\end{equation}
+From right to left, multiply the first factor by any lift of the
+second. Changing lifts introduces at least one further factor from
+$W_I$, and the relations on the right hold by choosing the actual
+$u_i$ for $i\in S$ as lifts. Extending $I\cup S$ to a basis shows on
+monomials that the map is an isomorphism. Its independence of the lifts
+makes it compatible with enlarging $S$; no simultaneous choice of
+complements for different faces is required.
+
+The exterior factor already uses $(L/W_I)/\spn{\bar u_i:i\in S}$.
+The first tensor factor in \eqref{eq:graded} is constant across the
+faces. Hence nonzero $H^\ell$ of the subcomplex gives, for some $t\ge0$,
+\begin{equation}\label{eq:contraction}
+ H^{\ell-|I|}\bigl(C_{d-t,k}(A/I;L/W_I)\bigr)\ne0.
+\end{equation}
+We also use a fixed-power variant: impose the relations for $I$ and
+quotient the exterior space by $W_I$ from the outset, but index the
+terms by $S$ in degree $|S|$. The same proof then gives
+\eqref{eq:contraction} with $\ell$ in place of $\ell-|I|$.
+
+\subsection{Pivot alternatives}\label{subsec:pivot}
+
+Suppose $H^\ell(C_{d,k}(A;L))\ne0$ and $A$ is nonempty. We describe
+reductions to shorter lists that preserve nonzero cohomology, possibly
+with smaller indices.
+
+\paragraph{Parallel labels.}
+If two labels are parallel, take the lighter one, say $i$, breaking
+ties arbitrarily. The subcomplex on faces containing $i$ has quotient
+the deletion complex on $A\setminus\{i\}$. Nonvanishing in the quotient
+allows deletion at no cost, leaving a representative of at least the
+same weight. Nonvanishing in the subcomplex instead contracts $i$ by
+\eqref{eq:contraction}, decreasing $\ell$ by one. We always treat
+parallel labels before choosing a pivot in a simple list.
+
+\paragraph{A surjective restriction.}
+Now let $A$ be simple. Put any chosen pivot $i$ first and let
+$B=A\setminus\{i\}$. For the moment write $X_{d,k}=C_{d,k}(B;L)$.
+Let $Y_{d,k}$ have in degree $j$ the terms
+\[
+ (R_{S+i})_d\otimes\bigwedge^k(L/W_{S+i}),\qquad
+ |S|=j,\quad S\subseteq B,\quad S+i\text{ independent},
+\]
+with the signs for adding labels to $S$ in $B$. Give it zero terms
+on the other faces. Restriction to $S+i$ gives a degreewise surjection
+$r:X_{d,k}\to Y_{d,k}$. This is a cochain map: once $S$ spans $u_i$,
+every enlargement does too. Abbreviate $X=X_{d,k}$, $Y=Y_{d,k}$ and
+let $K=\ker r$.
+
+Separating the faces according to whether they contain $i$ gives
+\[
+ C^j_{d,k}(A;L)=X^j\oplus Y^{j-1},\qquad
+ (x,y)\longmapsto(\delta x,rx-\delta y).
+\]
+The inclusion $x\mapsto(x,0)$ embeds $K$ in this complex. The quotient
+is $Y^j\oplus Y^{j-1}$ with differential
+$(u,v)\mapsto(\delta u,u-\delta v)$ and contracting homotopy
+$(u,v)\mapsto(v,0)$. The long exact sequence therefore gives
+\begin{equation}\label{eq:kernel}
+ H^\ell(K)\simeq H^\ell(C_{d,k}(A;L))
+\end{equation}
+in the same degree, with no shift.
+
+\paragraph{Faces spanning the pivot.}
+Let $N_{d,k}\subseteq X_{d,k}$ be the subcomplex on faces $S$ with
+$u_i\in W_S$. It lies in $K$, since the target on such faces is zero.
+The expression of $u_i$ in the independent vectors of $S$ is unique.
+Its support $I$ is the unique minimal subset of $S$ spanning $u_i$.
+On every independent enlargement the old expression, extended by zero
+coefficients, is still unique. Thus these faces are upward closed and
+split as a disjoint union of the families of faces containing $I$, one
+for each minimal support $I$. The differential preserves the families,
+so $N_{d,k}$ is the direct sum of their subcomplexes. Every such $I$
+has size $w\ge2$ by simplicity. If $H^\ell(N_{d,k})\ne0$, contract
+one of these $I$ by \eqref{eq:contraction}. The rank increases by $w$,
+$\ell$ decreases by $w$, and the pivot also projects to zero.
+
+\paragraph{Faces not spanning the pivot.}
+Otherwise $H^\ell(K/N_{d,k})\ne0$ by \eqref{eq:kernel}. On the remaining
+faces $S$, the vector $u_i$ is a free polynomial variable in $R_S$:
+extend $S+i$ to a basis. There is a short exact sequence
+\begin{equation}\label{eq:nonspan}
+ 0\longrightarrow X_{d-b_i,k}/N_{d-b_i,k}
+ \xrightarrow{\ \cdot u_i^{b_i}\ } K/N_{d,k}
+ \longrightarrow Y_{d,k-1}\longrightarrow 0.
+\end{equation}
+Indeed multiplication is injective on these faces, and its image is
+the kernel of restriction on the polynomial factor tensored with the
+full exterior factor. Modulo this image the polynomial factor is
+$(R_{S+i})_d$ and the exterior factor is the kernel of
+\[
+ \bigwedge^k(L/W_S)\longrightarrow\bigwedge^k(L/W_{S+i}).
+\]
+Wedging lifts with the image of $u_i$ identifies this kernel with
+$\bigwedge^{k-1}(L/W_{S+i})$: the identification is independent of
+the lifts and is an isomorphism in a basis starting with that image.
+It commutes with nonspanning enlargements. Maps to spanning faces have
+been suppressed in all three terms of \eqref{eq:nonspan}.
+
+Nonzero $H^\ell(Y_{d,k-1})$ contracts the pivot by the fixed-power
+variant of Section~\ref{subsec:contract}. This decreases $k$ by one
+and leaves $\ell$ unchanged. If instead the left term of
+\eqref{eq:nonspan} has nonzero $H^\ell$, use the exact segment
+\[
+ H^\ell(X_{d-b_i,k})\longrightarrow
+ H^\ell(X_{d-b_i,k}/N_{d-b_i,k})\longrightarrow
+ H^{\ell+1}(N_{d-b_i,k}).
+\]
+The first possibility deletes the pivot at cost $b_i$ in $d$.
+The last contracts a minimal support of size $w\ge2$ starting in
+cochain degree $\ell+1$. This \emph{shifted contraction} decreases
+$\ell$ by $w-1$ and costs at least $b_i$ in $d$. In particular, the
+shift occurs on the polynomial side of \eqref{eq:nonspan}, not on the
+exterior side.
+
+\subsection{Accounting for the contractions}\label{subsec:accounting}
+
+The following table records the increase in contracted rank and the
+decreases in the three indices. In a contraction $t\ge0$ is the
+filtration degree in \eqref{eq:graded}.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Operation & Rank gain & Drop in $\ell$ & Drop in $k$ & Drop in $d$\\
+\midrule
+Free deletion       & $0$ & $0$   & $0$ & $0$ \\
+Parallel contraction & $1$ & $1$   & $0$ & $t$ \\
+Paid deletion       & $0$ & $0$   & $0$ & $b_i$ \\
+Exterior contraction & $1$ & $0$   & $1$ & $t$ \\
+Support contraction & $w$ & $w$   & $0$ & $t$ \\
+Shifted contraction & $w$ & $w-1$ & $0$ & $b_i+t$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Conclusion of the proof of Lemma~\ref{lem:root}]
+Start from \eqref{eq:diagonal} with
+$(\ell,k,d)=(q,q,m-p-pq)$. Each operation removes at least one label,
+so iteration ends with the empty list. The indices stay nonnegative
+because the chosen cohomology group stays nonzero. Starting with
+$\spn{v}$, at each contraction take the preimage of the contracted
+space in $V$. This gives a nested sequence ending at $U$, spanned by
+original labels, of dimension $a$ equal to one plus the total rank gain.
+
+Let $h$ count the shifted contractions. Each uses at least one unit
+of $\ell$, so $h\le q$. The exterior contractions gain at most $q$
+ranks in total. The other contractions gain at most $q+h$, since only
+the shifted ones gain one more rank than the decrease in $\ell$. Thus
+$a\le1+2q+h$. Every rank gain of $w$ uses $w$ distinct original
+directions, nonzero modulo the space already contracted. At a shifted
+contraction there is also the pivot, distinct from the support directions
+by simplicity and absorbed with them. Counting the root as well, none
+of these directions is counted twice, so $\inE(U)\ge a+h$.
+
+Finally fix a nonzero direction in $V/U$ and follow a heaviest original
+representative in that class. If it is discarded for free, including
+at the initial simplification modulo $v$, follow the surviving parallel
+representative instead. Its weight is at least as large and its final
+class is the same. This representative cannot be absorbed at any step,
+since its final image is nonzero. It must therefore end in a paid
+deletion. Distinct final classes require distinct such deletions, costing
+at least $B_E(U)$ in total. The $h$ shifted contractions cost at least
+one each, separately from these deletions. Consequently
+\[
+ m-p-pq\ge B_E(U)+h,\qquad F_E(U)=m-B_E(U)\ge p+pq+h.
+\]
+This proves all of \eqref{eq:root}.
+\end{proof}
+
+\section{The projection potential}\label{sec:potential}
+
+For a minimal vanishing product as in Lemma~\ref{lem:root}, the
+subspace $U$ supplied by the lemma satisfies
+\begin{align}
+ F_E(U)+\inE(U)-4a
+ &\ge p+pq+2h-3a \notag\\
+ &\ge p-3+(p-6)q-h\ge 4 \qquad(p\ge7).\label{eq:seven}
+\end{align}
+The last inequality uses $h\le q$. To exploit this estimate repeatedly
+we need a quantity defined on the full list, even when a minimal
+vanishing subproduct accounts for only part of that list.
+
+For $b\ge1$ put $\omega(b)=\min\{(b+1)/2,2\}$ and put $\omega(0)=0$.
+For a subspace $W\le V$ let $n_D$ be the \emph{total} multiplicity of
+the direction $D$ in the full projected list in $V/W$. For a parameter
+$0<\lambda\le2$ define
+\begin{equation}\label{eq:potential}
+ \Phi_{E,\lambda}(W)=m-\lambda\dim W-\sum_D\omega(n_D),
+\end{equation}
+where the sum is over nonzero projected directions. The values of
+$\omega$ at $1,2,3$ are $1,3/2,2$, respectively. In particular it
+is subadditive: two positive arguments already contribute at least two.
+
+\begin{lemma}[Potential increment]\label{lem:increment}
+Let $G$ be the full projected list at $W$, and suppose all its direction
+weights are at most two. If $U\le V/W$ has dimension $a$ and $W'$ is its
+preimage in $V$, then
+\begin{equation}\label{eq:increment}
+ 2\bigl(\Phi_{E,\lambda}(W')-\Phi_{E,\lambda}(W)\bigr)
+ \ge F_G(U)+\inG(U)-2\lambda a.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each direction of $G$ contained in $U$, of weight $b\in\{1,2\}$,
+contributes $2\omega(b)=b+1$ to the doubled decrease of the sum in
+\eqref{eq:potential}. These are precisely its contributions to $F_G(U)$
+and $\inG(U)$ together. For $j$ directions of weights $b_1,\ldots,b_j$
+merging into one nonzero direction, put $n=\sum_i b_i$ and
+$b_*=\max_i b_i$. Their doubled decrease is
+\[
+ n+j-2\omega(n)\ge n-b_* .
+\]
+For $j=1$ there is equality. For $j=2$ with two singles,
+$2\omega(n)=3=j+b_*$. Otherwise $j+b_*\ge4\ge2\omega(n)$.
+The right side $n-b_*$ is exactly the contribution to $F_G(U)$.
+Summing and subtracting $2\lambda a$ gives \eqref{eq:increment}.
+\end{proof}
+
+We will maximize \eqref{eq:potential} over \emph{all} subspaces, choosing
+one of largest dimension among ties. At such a maximizer every projected
+weight is at most two. Indeed, if $n_D\ge3$, replacing $W$ by the
+preimage of the line $D$ increases the dimension by one and removes
+$\omega(n_D)=2$ from the sum. All other mergers can only decrease the
+sum, by subadditivity. The potential therefore increases by at least
+$2-\lambda\ge0$, contrary to the choice of $W$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take an inclusion-minimal vanishing subproduct of a counterexample and
+denote its list again by $E$. It is $2$-sparse, so the original weights
+are at most two. Write $\Phi=\Phi_{E,2}$. At the two endpoints we have
+\[
+ \Phi(0)=m-\sum_D\omega(n_D)
+ =\tfrac12\#\{D:n_D=2\}\ge0,\qquad
+ \Phi(V)=m-2\dim V\le0.
+\]
+Thus $\Phi(0)$ vanishes for a simple list and is strictly positive
+if there is any double. Apply \eqref{eq:seven} to $E$ and then
+\eqref{eq:increment} at zero. A maximizer $W$ of largest dimension
+therefore satisfies
+\[
+ \Phi(W)\ge\Phi(0)+2\ge2>0\ge\Phi(V).
+\]
+In particular $W$ is proper. Moreover $E\not\subseteq W$: otherwise
+$\Phi(W)=f_E(W)-2\dim W\le0$, contradicting $\Phi(W)\ge2$.
+
+The inside product is consequently a proper subproduct, nonzero in
+$T(W)$ by minimality and the adapted-coordinate inclusion. By
+Lemma~\ref{lem:split}, the full projected list $G$ in $V/W$ must have
+zero product. Its weights are at most two by the choice of $W$.
+Choose a minimal vanishing sublist $H$ of $G$. Apply \eqref{eq:seven}
+to $H$ in $V/W$; no sparsity of the projection is needed. For the
+resulting $U$ of dimension $a$, monotonicity gives
+\[
+ F_G(U)+\inG(U)-4a
+ \ge F_H(U)+s_{\mathrm{in},H}(U)-4a\ge4.
+\]
+Lemma~\ref{lem:increment} for the \emph{full} list $G$ now increases
+$\Phi$ by at least two at the preimage of $U$. This contradicts
+maximality.
+\end{proof}
+
+\section{Two sufficient conditions over \texorpdfstring{$\F_5$}{F₅}}\label{sec:five}
+
+At $p=5$ the last bound in \eqref{eq:seven} no longer follows. Two
+other combinations of the inequalities in Lemma~\ref{lem:root} remain
+useful. For the subspace it supplies, we have
+\begin{align}
+ F_E(U)-2a &\ge 5+5q+h-2a\ge3+q-h,\label{eq:fiveprojection}\\
+ 3\bigl(F_E(U)+\inE(U)\bigr)-10a
+ &\ge 15+15q+6h-7a\ge8+q-h.\label{eq:fivedensity}
+\end{align}
+In each case we used $a\le1+2q+h$ and have $q-h\ge0$.
+
+\begin{theorem}\label{thm:five}
+Let $V$ be a finite-dimensional $\F_5$-space and $E$ a multiset of
+nonzero forms in $V$. Each of the following hypotheses separately
+implies $P_E\ne0$ in $T(V)$:
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Density)} $3f_E(W)<5\dim W+4$ for every
+nonzero subspace $W\le V$.
+\item[\textup{(ii)}] \textup{(Projection)} All direction weights are
+at most four, and $F_E(W)\le2\dim W+2$ for every subspace $W\le V$.
+\end{enumerate}
+In either case, for any offsets $c_\ell\in\F_5$ there is $x\in V^*$
+with $\ell(x)+c_\ell\ne0$ for every label $\ell\in E$.
+\end{theorem}
+
+\begin{proof}
+Both hypotheses pass to sublists, in the second case by monotonicity
+of $F_E$. Suppose first that (i) holds and replace a vanishing list
+by a minimal vanishing sublist, still denoted by $E$. Applying (i) to
+lines gives weights at most two. Use $\Psi=\Phi_{E,5/3}$. By
+\eqref{eq:fivedensity} and \eqref{eq:increment} at zero, a maximizer
+$W$ of largest dimension satisfies
+\[
+ \Psi(W)\ge\Psi(0)+\tfrac43\ge\tfrac43.
+\]
+If $E\subseteq W$, then $W\ne0$ and (i) gives
+$\Psi(W)=f_E(W)-\tfrac53\dim W<\tfrac43$, a contradiction. The
+inside product is therefore nonzero, while the full projected list $G$
+has zero product by Lemma~\ref{lem:split}. Its weights are at most two
+by the maximizer argument. Applying \eqref{eq:fivedensity} to a minimal
+vanishing sublist of $G$ and using monotonicity yields a subspace
+$U\le V/W$ with
+\[
+ 3\bigl(F_G(U)+\inG(U)\bigr)-10\dim U\ge8.
+\]
+By \eqref{eq:increment} the preimage of $U$ increases $\Psi$ by at
+least $4/3$, again a contradiction.
+
+Under (ii) a minimal vanishing sublist has weights less than five, so
+\eqref{eq:fiveprojection} would give $F_E(U)\ge2\dim U+3$ for some
+$U$, contrary to (ii). The affine assertion in both cases follows by
+the interpolation argument of Corollary~\ref{cor:matrix}.
+\end{proof}
+
+\begin{remark}
+By Lemma~\ref{lem:split}, one may apply the two tests separately, in
+either combination, to an inside list and its full projected outside
+list. The unrestricted Alon--Jaeger--Tarsi problem over $\F_5$ remains
+open. For example, a pair of bases in dimension $n\ge4$ already fails
+the strict density test on the whole space, since $6n\ge5n+4$.
+\end{remark}
+
+\paragraph{Finite checks.}
+The accompanying script \texttt{verify.py} constructs the differentials
+in \eqref{eq:complex} in separately extended face bases. It checks 414
+pivot implications over $\F_5$ and $\F_7$, with all six alternatives
+represented. For weights in $\{0,1,2\}$ on all directions in dimension
+two it finds respectively 31 and 57 minimal vanishing lists and checks
+\eqref{eq:diagonal} and \eqref{eq:root} at every root. In two further
+three-dimensional examples, respectively five and seven roots require
+$q>0$ in \eqref{eq:diagonal}. These are tests of the lemma, not
+$2$-sparse counterexamples. The proofs do not depend on computation.
+
+\paragraph{Author contributions and use of AI.} Peiwei Wu and Qian Peng conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+\begin{thebibliography}{9}
+\bibitem{Jaeger}
+F.~Jaeger, problem on nowhere-zero vectors (1981); see also~\cite{AT}.
+
+\bibitem{AT}
+N.~Alon and M.~Tarsi, A nowhere-zero point in linear mappings,
+\emph{Combinatorica} \textbf{9} (1989), 125--129.
+
+\bibitem{JLPT}
+F.~Jaeger, N.~Linial, C.~Payan and M.~Tarsi, Group connectivity of
+graphs---a nonhomogeneous analogue of nowhere-zero flow properties,
+\emph{J. Combin. Theory Ser. B} \textbf{56} (1992), 165--182.
+
+\bibitem{DeVos}
+M.~DeVos, \emph{Matrix choosability}, 2000.
+
+\bibitem{NP}
+Nagy and Pach, \emph{J. Eur. Math. Soc.} (2025), result on the
+Alon--Jaeger--Tarsi conjecture for $q>61$, $q\ne79$.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu, Zenodo, December 2026 (prime fields, $p\ge37$).
+Concept DOI: \href{https://doi.org/10.5281/zenodo.25056220}{10.5281/zenodo.25056220}.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng, Zenodo, December 2026 (affine bounds in bounded
+dimension).
+Concept DOI: \href{https://doi.org/10.5281/zenodo.25063291}{10.5281/zenodo.25063291}.
+
+\bibitem{Oli}
+Oli Research, affine avoidance over $\F_7$ and $\F_5$ in bounded
+dimension, reports of December 16--17, 2026.
+
+\bibitem{AH}
+Abdul-Hadi, Zenodo, December 17, 2026 (Alon--Jaeger--Tarsi conjecture
+for $q\ge4$, $q\notin\{5,7\}$).
+DOI: \href{https://doi.org/10.5281/zenodo.25333738}{10.5281/zenodo.25333738}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "title": "Independent-face cohomology and the Alon–Jaeger–Tarsi conjecture over F₇",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-19",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every prime p ≥ 7 we prove that a product of nonzero linear forms over F<sub>p</sub> survives in the Frobenius-truncated symmetric algebra whenever every subspace of dimension r contains at most 2r forms, counted with multiplicity. Applying this to two bases proves the Alon–Jaeger–Tarsi conjecture over F₇ and every larger prime field in all dimensions, with arbitrary affine offsets on both the input and output coordinates.</p><p>The proof uses cohomology of a restriction complex on independent sets to control multiplicities under projection. A subspace potential converts this estimate into nonvanishing. Over F₅ the method yields separate density and projection criteria; the unrestricted case remains open.</p>",
+  "keywords": [
+    "Alon–Jaeger–Tarsi conjecture",
+    "finite fields",
+    "affine avoidance",
+    "truncated symmetric algebras",
+    "independent-face cohomology"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/alon-jaeger-tarsi-f7-independent-face-cohomology",
+      "scheme": "url",
+      "relation": "isSupplementedBy"
+    }
+  ]
+}
