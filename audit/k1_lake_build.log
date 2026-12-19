@@ -1,0 +1,56 @@
+# K1_CMD: LEAN_NUM_THREADS=4 lake --wfail build AJTF7Lean AJTF7Lean.Audit
+# K1_START_UTC: 2026-12-19T12:00:18Z
+# LEAN_VERSION: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2056/2067] Built AJTF7Lean.Cochain (4.5s)
+✔ [2057/2067] Built AJTF7Lean.TruncSym (26s)
+✔ [2058/2067] Built AJTF7Lean.FaceComplex (37s)
+✔ [2059/2067] Built AJTF7Lean.RootExtract (147s)
+✔ [2060/2067] Built AJTF7Lean.Contraction (158s)
+✔ [2061/2067] Built AJTF7Lean.KoszulDiagonal (164s)
+✔ [2062/2067] Built AJTF7Lean.PivotAndRoot (572s)
+✔ [2063/2067] Built AJTF7Lean.PotentialAndMain (10s)
+✔ [2064/2067] Built AJTF7Lean.SpecGate (9.3s)
+✔ [2065/2067] Built AJTF7Lean (2.2s)
+ℹ [2067/2067] Built AJTF7Lean.Audit (2.1s)
+info: AJTF7Lean/Audit.lean:5:0: 'AJTF7.theorem_1_truncated_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:6:0: 'AJTF7.alon_jaeger_tarsi_affine_prime_ge_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:7:0: 'AJTF7.alon_jaeger_tarsi_affine_F7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:8:0: 'AJTF7.alon_jaeger_tarsi_F7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:9:0: 'AJTF7.theorem_2_F5_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:10:0: 'AJTF7.theorem_2_F5_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:11:0: 'AJTF7.theorem_2_F5_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:12:0: 'AJTF7.weighted_root_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:13:0: 'AJTF7.potScaled_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:14:0: 'AJTF7.cohom_contraction_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:15:0: 'AJTF7.pivot_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:16:0: 'AJTF7.pivot_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:17:0: 'AJTF7.hasNonzeroCohom_contract_of_subContains' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:18:0: 'AJTF7.exists_diagonal_cohom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:19:0: 'AJTF7.extract_root_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:20:0: 'AJTF7.exists_affine_avoidance_of_prodForms_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:21:0: 'AJTF7.prodForms_ne_zero_of_inside_and_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:22:0: 'AJTF7.SpecGate.def_gate_frobIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:23:0: 'AJTF7.SpecGate.def_gate_prodForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:24:0: 'AJTF7.SpecGate.def_gate_fCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:25:0: 'AJTF7.SpecGate.def_gate_dirMult' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:26:0: 'AJTF7.SpecGate.def_gate_dirs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:27:0: 'AJTF7.SpecGate.def_gate_sIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:28:0: 'AJTF7.SpecGate.def_gate_FCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:29:0: 'AJTF7.SpecGate.def_gate_fullProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:30:0: 'AJTF7.SpecGate.def_gate_ω2' does not depend on any axioms
+info: AJTF7Lean/Audit.lean:31:0: 'AJTF7.SpecGate.spec_gate_alon_jaeger_tarsi_affine_prime_ge_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: AJTF7Lean/Audit.lean:32:0: 'AJTF7.SpecGate.spec_gate_alon_jaeger_tarsi_affine_F7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:33:0: 'AJTF7.SpecGate.spec_gate_alon_jaeger_tarsi_F7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:34:0: 'AJTF7.SpecGate.spec_gate_theorem_1_truncated_nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:35:0: 'AJTF7.SpecGate.spec_gate_theorem_2_F5_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:36:0: 'AJTF7.SpecGate.spec_gate_theorem_2_F5_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:37:0: 'AJTF7.SpecGate.spec_gate_theorem_2_F5_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:38:0: 'AJTF7.SpecGate.spec_gate_weighted_root_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:39:0: 'AJTF7.SpecGate.spec_gate_lemma_A_lowest_inside_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:40:0: 'AJTF7.SpecGate.spec_gate_lemma_C_potential_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AJTF7Lean/Audit.lean:41:0: 'AJTF7.SpecGate.spec_gate_primes_5_and_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2067 jobs).
+# K1_END_UTC: 2026-12-19T12:14:05Z
+# K1_EXIT_CODE: 0

@@ -1,0 +1,8 @@
+# K3_CMD: leanchecker-paranoid --verbose --from-export ajtf7.export
+# K3_BINARY: leanprover--lean4---v4.35.0/bin/leanchecker-paranoid
+# K3_BINARY_SHA256: ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274  leanprover--lean4---v4.35.0/bin/leanchecker-paranoid
+# K3_EXPORT_SHA256: 4851450c137a2199ea6cfa1c24221984d71d5a7233b5fb0ec68abafc60e49815  ajtf7.export
+# K3_START_UTC: 2026-12-19T12:27:12Z
+Lean default kernel accepts the solution
+# K3_END_UTC: 2026-12-19T12:40:12Z
+# K3_EXIT_CODE: 0

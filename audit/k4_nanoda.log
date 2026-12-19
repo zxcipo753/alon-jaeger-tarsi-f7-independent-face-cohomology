@@ -1,0 +1,15 @@
+# K4_CMD: nanoda_bin nanoda_config.json
+# K4_BINARY: leanprover--lean4---v4.35.0/bin/nanoda_bin
+# K4_BINARY_SHA256: cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5  leanprover--lean4---v4.35.0/bin/nanoda_bin
+# K4_CONFIG_SHA256: 8b04d37d44ddd87795ff42940afdcef07f4efc49806aeb833c932f2979310746  nanoda_config.json
+# K4_EXPORT_SHA256: 4851450c137a2199ea6cfa1c24221984d71d5a7233b5fb0ec68abafc60e49815  ajtf7.export
+# K4_START_UTC: 2026-12-19T12:40:12Z
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 26088 declarations with no errors
+# K4_END_UTC: 2026-12-19T12:40:51Z
+# K4_EXIT_CODE: 0

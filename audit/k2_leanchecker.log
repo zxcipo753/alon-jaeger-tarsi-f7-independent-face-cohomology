@@ -1,0 +1,8 @@
+# K2_CMD: leanchecker --verbose --from-export ajtf7.export
+# K2_BINARY: leanprover--lean4---v4.35.0/bin/leanchecker
+# K2_BINARY_SHA256: 12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6  leanprover--lean4---v4.35.0/bin/leanchecker
+# K2_EXPORT_SHA256: 4851450c137a2199ea6cfa1c24221984d71d5a7233b5fb0ec68abafc60e49815  ajtf7.export
+# K2_START_UTC: 2026-12-19T12:17:19Z
+Lean default kernel accepts the solution
+# K2_END_UTC: 2026-12-19T12:27:11Z
+# K2_EXIT_CODE: 0
