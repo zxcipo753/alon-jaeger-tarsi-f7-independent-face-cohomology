@@ -1,40 +1,24 @@
-cff-version: 1.2.0
-message: "Please cite the preprint when using these results or the accompanying formalization and verification script."
+cff-version: "1.2.0"
+message: "If you use or cite this work, please use the metadata below."
+type: article
 title: "Independent-face cohomology and the Alon–Jaeger–Tarsi conjecture over F₇"
 authors:
-  - given-names: Peiwei
-    family-names: Wu
+  - family-names: "Wu"
+    given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-  - given-names: Qian
-    family-names: Peng
-    email: qianpeng@student.unimelb.edu.au
+  - family-names: "Peng"
+    given-names: "Qian"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-contact:
-  - given-names: Qian
-    family-names: Peng
-    email: qianpeng@student.unimelb.edu.au
-version: "1.1.0"
-date-released: "2026-12-19"
-doi: "10.5281/zenodo.25404076"
+    email: "qianpeng@student.unimelb.edu.au"
+version: "2.0.0"
+doi: "10.5281/zenodo.25634687"
+date-released: "2026-12-25"
+license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/alon-jaeger-tarsi-f7-independent-face-cohomology"
 keywords:
-  - Alon–Jaeger–Tarsi conjecture
-  - finite fields
-  - affine avoidance
-  - truncated symmetric algebras
-  - independent-face cohomology
-  - Lean 4 formalization
-preferred-citation:
-  type: unpublished
-  title: "Independent-face cohomology and the Alon–Jaeger–Tarsi conjecture over F₇"
-  authors:
-    - given-names: Peiwei
-      family-names: Wu
-      orcid: "https://orcid.org/0009-0008-3096-1669"
-    - given-names: Qian
-      family-names: Peng
-      orcid: "https://orcid.org/0009-0009-2486-2485"
-  year: 2026
-  month: 12
-  doi: "10.5281/zenodo.25404076"
-  url: "https://github.com/zxcipo753/alon-jaeger-tarsi-f7-independent-face-cohomology"
+  - "Alon-Jaeger-Tarsi conjecture"
+  - "nowhere-zero vectors"
+  - "finite fields"
+  - "independent-face cohomology"
+  - "combinatorial Nullstellensatz"
+  - "Fano plane"

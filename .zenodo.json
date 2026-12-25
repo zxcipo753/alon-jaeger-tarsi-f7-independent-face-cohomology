@@ -2,8 +2,10 @@
   "title": "Independent-face cohomology and the Alon–Jaeger–Tarsi conjecture over F₇",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-19",
-  "version": "1.1.0",
+  "version": "2.0.0",
+  "publication_date": "2026-12-25",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -16,20 +18,13 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For every prime p ≥ 7 we prove that a product of nonzero linear forms over F<sub>p</sub> survives in the Frobenius-truncated symmetric algebra whenever every subspace of dimension r contains at most 2r forms, counted with multiplicity. Applying this to two bases proves the Alon–Jaeger–Tarsi conjecture over F₇ and every larger prime field in all dimensions, with arbitrary affine offsets on both the input and output coordinates.</p><p>The proof uses cohomology of a restriction complex on independent sets to control multiplicities under projection. A subspace potential converts this estimate into nonvanishing. Over F₅ the same argument gives two sufficient conditions, one in terms of density and one in terms of projections; the unrestricted case remains open.</p><p><strong>Lean 4 formalization:</strong> This release includes a complete, unconditional end-to-end Lean 4 formalization (<code>AJTF7Lean</code>, 11 modules, 15,656 lines on Lean 4.35.0 and Mathlib) covering Theorems 1 and 2, Corollary 1 (including the affine and classical Alon–Jaeger–Tarsi statements over F₇ in all dimensions), Lemma A, Lemma B (including the exact label-generation equality U = ⟨E ∩ U⟩), and an equivalent scaled form of Lemma C, with zero <code>sorry</code>, zero custom axioms, zero <code>native_decide</code>, and zero external mathematical hypotheses. Standalone specification gates check 9 raw-Mathlib definitional unfoldings and 10 explicit raw-Mathlib theorem/lemma types across 37 audited declarations using strictly <code>[propext, Classical.choice, Quot.sound]</code>. The frozen source tree passes a cold strict <code>lake --wfail build</code>, standard and paranoid-allocator Lean kernel replays (<code>leanchecker</code> and <code>leanchecker-paranoid</code>), and a separate replay by the independent Rust typechecker <code>nanoda_bin</code> checking all 26,088 exported declarations generated from 573 project roots with zero errors (compressed proof export attached to the GitHub v1.1.0 release).</p>",
+  "description": "<p>For every prime p &ge; 7, a product of nonzero linear forms over F<sub>p</sub> is nonzero modulo the p-th powers if every subspace of dimension r contains at most 2r factors, counted with multiplicity. For every invertible matrix M over such a field, including F<sub>7</sub>, one can therefore avoid one prescribed value in each coordinate of x and Mx. We prove a projection bound at any chosen factor by resolving the restrictions on independent sets.</p><p>At the larger bound 2r + p &minus; 3, vanishing occurs exactly when the factors include all directions of a plane; the same characterization holds over F<sub>5</sub> with strengthened density bound (5r + 8)/3. Under the original bound 2r for p &ge; 7, multiplication is injective through degree p &minus; 4, and in critical degree p &minus; 3 its kernel has one basis element for each set of four directions in a plane and each copy of the six edge forms of K<sub>4</sub>. For affine avoidance, precisely the concurrent copies contribute to the vanishing space through degree p &minus; 3. Extension-field generalizations identify the characteristic-2 Fano plane exception.</p><p>The main p &ge; 7 theorem from the earlier release is verified in the companion Lean 4 archive (AJTF7Lean_4K.tar.gz); the newly added F<sub>5</sub> density, critical-kernel, affine-avoidance, and extension-field theorems are proved analytically with companion Python verification script verify.py.</p>",
   "keywords": [
-    "Alon–Jaeger–Tarsi conjecture",
+    "Alon-Jaeger-Tarsi conjecture",
+    "nowhere-zero vectors",
     "finite fields",
-    "affine avoidance",
-    "truncated symmetric algebras",
     "independent-face cohomology",
-    "Lean 4 formalization"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/zxcipo753/alon-jaeger-tarsi-f7-independent-face-cohomology/releases/tag/v1.1.0",
-      "scheme": "url",
-      "relation": "issupplementedby"
-    }
+    "combinatorial Nullstellensatz",
+    "Fano plane"
   ]
 }

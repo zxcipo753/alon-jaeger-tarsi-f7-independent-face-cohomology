@@ -2,7 +2,7 @@
 """Finite checks for independent-face cohomology and affine avoidance.
 
 Run with Python 3.8 or later. These exact, standard-library computations
-test examples and inequalities, not the general proof in the paper.
+test examples and inequalities. The general proofs are in the paper.
 """
 
 from collections import Counter
@@ -300,6 +300,8 @@ def check_charges():
         if mass:
             largest = 2 if doubles else 1
             check(2 * singles + 3 * doubles - price2(mass) >= mass - largest, (singles, doubles))
+            if mass > 4:
+                check(2 * singles + 3 * doubles - price2(mass) > mass - largest, ('strict', mass))
     for index, shifted in ((0, 0), (1, 0), (1, 1)):
         rank = 1 + 2 * index + shifted
         for prime in (5, 7, 11):
@@ -508,6 +510,280 @@ def check_deletions():
         print(f'Rank {width}: {tested} minimal deletion profiles')
 
 
+
+def check_affine_pencils():
+    """Translate the two axis lines to the origin, retaining every remaining offset."""
+    for p in (5, 7):
+        points = tuple(product(range(p), repeat=2))
+        lines = {}
+        for t, b in product(range(p), repeat=2):
+            lines[t, b] = sum(1 << i for i, (x, y) in enumerate(points) if (x - t*y - b) % p == 0)
+        axes = lines[0, 0] | sum(1 << i for i, (_, y) in enumerate(points) if y == 0)
+        full = (1 << len(points)) - 1
+        for offsets in product(range(p), repeat=p-1):
+            cover = axes
+            for t, b in enumerate(offsets, 1):
+                cover |= lines[t, b]
+            check((cover == full) == (not any(offsets)), ('affine pencil', p, offsets))
+        print(f'Affine pencils over F_{p}: {p ** (p-1)} offset lists up to translation')
+
+
+def check_pencil_boundary():
+    """All plane multisets in the range of Theorem 3. Use a binary coefficient array."""
+    from itertools import combinations_with_replacement
+    for p in (5, 7):
+        slopes = range(p + 1)  # p is the factor y
+        counts = Counter()
+        for m in range(p + 2):
+            for factors in combinations_with_replacement(slopes, m):
+                if any(b >= p for b in Counter(factors).values()):
+                    continue
+                poly = [1]
+                for slope in factors:
+                    # Ordinary coefficients indexed by the exponent of y.
+                    a, b = (0, 1) if slope == p else (1, -slope)
+                    poly = [(a*x + b*y) % p for x, y in zip(poly + [0], [0] + poly)]
+                zero = not any(poly[max(0, m-p+1):p])
+                check(zero == (len(set(factors)) == p+1), ('plane', p, factors))
+                counts[zero] += 1
+        check(counts[True] == 1, counts)
+        print(f'Plane boundary over F_{p}: {sum(counts.values())} lists, one zero product')
+
+    p = 5
+    extra = tuple(v for v in projective(3, p) if v not in units(3))
+    planes = [frozenset(v for v in projective(3, p) if sum(x*y for x, y in zip(v, normal)) % p == 0)
+              for normal in projective(3, p)]
+    tested = failures = 0
+    for n in range(5):
+        for more in combinations(extra, n):
+            labels = units(3) + more
+            # A simple rank-three list of size at most seven satisfies (5.3).
+            directions = frozenset(labels)
+            pencil = any(plane <= directions for plane in planes)
+            zero = not truncated(more, (p-1,) * 3, p)
+            check(zero == pencil, ('rank three pencil', p, labels))
+            tested += 1
+            failures += zero
+    check(failures == 3, failures)
+    print(f'Simple rank-three boundary over F_5: {tested} completions, {failures} pencils')
+
+
+def plane_determinant(rows, p):
+    (a, b, c), (d, e, f), (g, h, i) = rows
+    return (a*(e*i-f*h) + b*(f*g-d*i) + c*(d*h-e*g)) % p
+
+
+def kernel_dimension(basis, p, degree):
+    """Strip the first basis xyz, then multiply by the three remaining forms modulo x_i^(p-1)."""
+    poly = Counter()
+    for route in product(range(3), repeat=3):
+        term = 1
+        for row, pos in zip(basis, route):
+            term *= row[pos]
+        poly[tuple(route.count(i) for i in range(3))] += term
+    terms = [(powers, value % p) for powers, value in poly.items() if value % p]
+    columns = []
+    for i in range(degree+1):
+        for j in range(degree+1-i):
+            k = degree-i-j
+            columns.append({(i+a, j+b): v for (a, b, c), v in terms
+                            if max(i+a, j+b, k+c) < p-1})
+    return len(columns) - sparse_rank(columns, p)
+
+
+def check_critical_degree():
+    """Rank three, modulo rescaling the three coordinates. No assumption of disjoint bases."""
+    from itertools import permutations
+    xyz = units(3)
+    for p in (7, 11):
+        space = projective(3, p)
+        index = {row: j for j, row in enumerate(space)}
+        # Generate the graphic example independently, in every ordered basis of its six labels.
+        edges = xyz + ((1, p-1, 0), (1, 0, p-1), (0, 1, p-1))
+        graphic = set()
+        scales = tuple((1, a, b) for a, b in product(range(1, p), repeat=2))
+        action = [tuple(index[direction(tuple(x*y % p for x, y in zip(v, scale)), p)]
+                        for v in space) for scale in scales]
+        for first in permutations(edges, 3):
+            second = tuple(v for v in edges if v not in first)
+            if not plane_determinant(first, p) or not plane_determinant(second, p):
+                continue
+            dual = inverse(first, p)
+            ids = [index[direction(coordinates(v, dual, p), p)] for v in second]
+            graphic.update(tuple(sorted(t[j] for j in ids)) for t in action)
+        seen = set()
+        counts = Counter()
+        for ids in combinations(range(len(space)), 3):
+            if ids in seen:
+                continue
+            basis = tuple(space[i] for i in ids)
+            if not plane_determinant(basis, p):
+                continue
+            orbit = {tuple(sorted(t[i] for i in ids)) for t in action}
+            seen.update(orbit)
+            distinct = set(xyz + basis)
+            four = any(all(not plane_determinant((u, v, w), p) for w in (a, b))
+                       for u, v, a, b in combinations(distinct, 4))
+            kind = 'plane' if four else 'graphic' if ids in graphic else 'neither'
+            check(kernel_dimension(basis, p, p-4) == 0, ('lower degree', p, basis))
+            dim = kernel_dimension(basis, p, p-3)
+            check(dim == int(four or ids in graphic), ('critical degree', p, basis, kind, dim))
+            counts[kind] += 1
+        check(len(seen) == (p*p+p+1)*(p*p+p)*p*p//6, ('coverage', p, len(seen)))
+        check(all(counts[k] for k in ('plane', 'graphic', 'neither')), counts)
+        print(f'Critical degree over F_{p}: {len(seen)} triples, {sum(counts.values())} orbits',
+              dict(counts))
+
+
+def critical_nullity(forms, p):
+    """Use the entire truncated product, including the coordinate factors."""
+    n = len(forms[0])
+    poly = truncated(forms, (p,)*n, p)
+    mons = exponents(p-3, (p,)*n)
+    columns = []
+    for mon in mons:
+        col = {}
+        for term, value in poly.items():
+            powers = tuple(a+b for a, b in zip(mon, term))
+            if max(powers) < p:
+                col[powers] = value
+        columns.append(col)
+    return len(mons) - sparse_rank(columns, p)
+
+
+def check_lifts():
+    """Two plane configurations after projection. The second need not lift."""
+    p = 7
+    xy = ((1, 1, 0, 0), (1, -1, 0, 0))
+    count = 0
+    for a, b, c, d in ((0, 0, 0, 0),) + tuple(projective(4, p)):
+        forms = units(4) + xy + ((a, b, 1, 1), (c, d, 1, -1))
+        dim = critical_nullity(forms, p)
+        check(dim == 1 + int(not any((a, b, c, d))), ('lift', forms, dim))
+        count += 1
+    print(f'Rank-four lifts over F_{p}: {count} representatives, one two-dimensional kernel')
+
+
+@lru_cache(None)
+def evaluation_grid(n, p):
+    """Coordinate offsets are normalized to zero. All tests include the axes."""
+    powers = [mon for d in range(p-2) for mon in exponents(d, (p,)*n)]
+    table = []
+    for pt in product(range(1, p), repeat=n):
+        row = {}
+        for i, mon in enumerate(powers):
+            value = 1
+            for u, j in zip(pt, mon):
+                value = value * pow(u, j, p) % p
+            row[i] = value
+        table.append((pt, row))
+    return len(powers), table
+
+
+def evaluation_nullity(rows, offsets, p):
+    dim, grid = evaluation_grid(len(rows[0]), p)
+    data = (row for pt, row in grid
+            if all((b + sum(x*y for x, y in zip(form, pt))) % p
+                   for form, b in zip(rows, offsets)))
+    return dim - sparse_rank(data, p)
+
+
+def check_affine_evaluation():
+    """Determine the rank on the actual complement without forming a product."""
+    p = 7
+    tested = Counter()
+    for a, b in combinations(range(1, p), 2):
+        forms = ((1, a), (1, b))
+        for offsets in product(range(p), repeat=2):
+            check(evaluation_nullity(forms, offsets, p) == int(not any(offsets)),
+                  ('four directions', forms, offsets))
+            tested['plane'] += 1
+    graphic = ((1, -1, 0), (1, 0, -1), (0, 1, -1))
+    # Dilation of all coordinates preserves rank and scales every offset.
+    for offsets in ((0,)*3,) + tuple(projective(3, p)):
+        check(evaluation_nullity(graphic, offsets, p) == int(not any(offsets)),
+              ('graphic', offsets))
+        tested['graphic'] += 1
+    for a, b, c, d in ((0, 0, 0, 0), (1, 0, 0, 0), (1, 3, 2, 6)):
+        forms = ((1, 1, 0, 0), (1, -1, 0, 0), (a, b, 1, 1), (c, d, 1, -1))
+        for e, f in product((0, 1), repeat=2):
+            expected = int(e == 0) + int(not any((a, b, c, d, f)))
+            check(evaluation_nullity(forms, (e, 0, f, 0), p) == expected,
+                  ('plane pair', forms, e, f))
+            tested['plane pairs'] += 1
+    print(f'Affine evaluation over F_{p}:', dict(tested))
+
+
+def check_partial_pencils():
+    """At the plane bound, test every intermediate positive degree and multiplicity."""
+    from itertools import combinations_with_replacement
+    for p, highest in ((5, 2), (7, 3)):
+        counts = Counter()
+        for d in range(1, highest + 1):
+            for slopes in combinations_with_replacement(range(p+1), p+1-d):
+                if max(Counter(slopes).values()) + d > p-1:
+                    continue
+                forms = [(1, -s) if s < p else (0, 1) for s in slopes]
+                poly = truncated(forms, (p, p), p)
+                cols = [{i+a: value for (a, b), value in poly.items()
+                         if i+a < p and d-i+b < p} for i in range(d+1)]
+                dim = d+1 - sparse_rank(cols, p)
+                check(dim == int(len(set(slopes)) == len(slopes)), ('partial', p, slopes))
+                counts[d] += 1
+        print(f'Partial pencils over F_{p} by degree:', dict(counts))
+
+
+def check_fano():
+    """Rank of evaluation through degree four on every translated Fano complement over F_8."""
+    # Bits are coefficients in the basis 1,t,t^2 with t^3=t+1.
+    def mul(a, b):
+        z = 0
+        for _ in range(3):
+            if b & 1:
+                z ^= a
+            a = (a << 1) ^ (11 if a & 4 else 0)
+            b >>= 1
+        return z
+
+    times = [[mul(i, j) for j in range(8)] for i in range(8)]
+    inv = [0] + [row.index(1) for row in times[1:]]
+    powers = [[1] for _ in range(8)]
+    for i in range(8):
+        for _ in range(4):
+            powers[i].append(times[i][powers[i][-1]])
+    mons = [a for d in range(5) for a in exponents(d, (5, 5, 5))]
+    rows = []
+    for x, y, z in product(range(1, 8), repeat=3):
+        row = [times[times[powers[x][i]][powers[y][j]]][powers[z][k]] for i, j, k in mons]
+        rows.append((x ^ y, x ^ z, y ^ z, x ^ y ^ z, row))
+    # Translation normalizes the three coordinate offsets. Dilation makes the first
+    # remaining nonzero offset 1. The zero tuple is the concurrent case.
+    tested = 0
+    for offsets in product(range(8), repeat=4):
+        if next((a for a in offsets if a), 1) != 1:
+            continue
+        a, b, c, d = offsets
+        basis = {}
+        for l1, l2, l3, l4, row in rows:
+            if l1 == a or l2 == b or l3 == c or l4 == d:
+                continue
+            for i in range(len(mons)):
+                if row[i] == 0:
+                    continue
+                if i not in basis:
+                    scale = times[inv[row[i]]]
+                    basis[i] = [scale[x] for x in row]
+                    break
+                scale = times[row[i]]
+                row = [x ^ scale[y] for x, y in zip(row, basis[i])]
+            if len(basis) == len(mons):
+                break
+        check(len(mons)-len(basis) == int(not any(offsets)), ('Fano', offsets))
+        tested += 1
+    check(tested == 586, tested)
+    print(f'Fano evaluation over F_8: {tested} offset classes')
+
+
 if __name__ == '__main__':
     check_charges()
     check_complexes()
@@ -516,4 +792,11 @@ if __name__ == '__main__':
     check_divisibility()
     check_paired_rows()
     check_deletions()
+    check_affine_pencils()
+    check_pencil_boundary()
+    check_critical_degree()
+    check_partial_pencils()
+    check_lifts()
+    check_affine_evaluation()
+    check_fano()
     print('All finite checks passed.')
